@@ -134,6 +134,7 @@ const content = {
 };
 
 export default function Home() {
+  const assetBase = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const [lang, setLang] = useState<Lang>("en");
   const [menuOpen, setMenuOpen] = useState(false);
   const t = content[lang];
@@ -179,7 +180,7 @@ export default function Home() {
           <div className="trust"><span>● {t.factory}</span><span>◆ {t.custom}</span><span>✦ {t.export}</span></div>
         </div>
         <div className="heroVisual">
-          <img src="/products/rubber-rolls.jpg" alt="Pengjie Rubber color-fleck rubber flooring rolls" />
+          <img src={`${assetBase}/products/rubber-rolls.jpg`} alt="Pengjie Rubber color-fleck rubber flooring rolls" />
           <div className="sampleCard"><span>01</span><strong>CUSTOM RUBBER<br />FLOORING</strong><small>ROLLS · TILES<br />MATS · PUZZLE</small></div>
         </div>
       </section>
@@ -193,13 +194,13 @@ export default function Home() {
         <div className="sectionHead"><div><p className="eyebrow">{p.label}</p><h2>{p.title}</h2></div><p>{p.intro}</p></div>
         <div className="productGrid">
           {["/products/rubber-rolls.jpg", "/products/tile-underside.jpg", "/products/puzzle-mats.jpg", "/products/color-range.jpg"].map((src, i) =>
-            <article className="productCard" key={src}><img src={src} alt={p.items[i][0]} /><div><span>0{i+1}</span><h3>{p.items[i][0]}</h3><p>{p.items[i][1]}</p></div></article>
+            <article className="productCard" key={src}><img src={`${assetBase}${src}`} alt={p.items[i][0]} /><div><span>0{i+1}</span><h3>{p.items[i][0]}</h3><p>{p.items[i][1]}</p></div></article>
           )}
         </div>
       </section>
 
       <section className="materials reveal">
-        <div className="materialImage" aria-hidden="true"><div className="materialOrb orbOne"/><div className="materialOrb orbTwo"/></div>
+        <div className="materialImage" aria-hidden="true" style={{backgroundImage: `linear-gradient(135deg,rgba(14,17,12,.05),rgba(14,17,12,.48)),url("${assetBase}/products/color-range.jpg")`}}><div className="materialOrb orbOne"/><div className="materialOrb orbTwo"/></div>
         <div className="materialCopy">
           <p className="eyebrow">03 — {m.label}</p>
           <h2>{m.title}</h2>
@@ -216,7 +217,7 @@ export default function Home() {
       </section>
 
       <section className="factory reveal" id="factory">
-        <div className="factoryVisual"><img src="/products/production-line.jpg" alt="Pengjie Rubber production line" /><div className="factoryInset"><img src="/products/export-packaging.jpg" alt="Rubber flooring prepared in export packaging" /></div><div className="factoryLabel">REAL FACTORY<br/>REAL PRODUCTION</div></div>
+        <div className="factoryVisual"><img src={`${assetBase}/products/production-line.jpg`} alt="Pengjie Rubber production line" /><div className="factoryInset"><img src={`${assetBase}/products/export-packaging.jpg`} alt="Rubber flooring prepared in export packaging" /></div><div className="factoryLabel">REAL FACTORY<br/>REAL PRODUCTION</div></div>
         <div className="factoryCopy"><p className="eyebrow">05 — {t.aboutKicker}</p><h2>{t.aboutTitle}</h2><p><strong>Pengjie Rubber Co., Ltd.</strong><br />{t.aboutText}</p>
           <div className="stats"><div><strong>{t.stat1}</strong><span>{t.stat1b}</span></div><div><strong>{t.stat2}</strong><span>{t.stat2b}</span></div><div><strong>{t.stat3}</strong><span>{t.stat3b}</span></div></div>
         </div>

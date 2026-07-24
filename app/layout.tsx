@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://rubber-works-global.jayhou831143.chatgpt.site"),
   title: "Pengjie Rubber | Custom Rubber Flooring Manufacturer",
   description: "Pengjie Rubber Co., Ltd. manufactures customizable rubber rolls, mats, tiles and interlocking flooring for global commercial projects.",
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },

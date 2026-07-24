@@ -78,7 +78,7 @@ body{overflow-x:hidden}
 .productCard:nth-child(2){transition-delay:.06s}.productCard:nth-child(3){transition-delay:.12s}.productCard:nth-child(4){transition-delay:.18s}
 .materials{position:relative;min-height:760px;background:#0f110e;color:white;display:grid;grid-template-columns:48% 52%;overflow:hidden}
 .materials:before{content:"RAW MATERIAL / CONTROL / CONSISTENCY";position:absolute;left:-2vw;bottom:-.12em;font-size:clamp(68px,10vw,175px);font-weight:900;line-height:.7;letter-spacing:-.07em;color:rgba(255,255,255,.035);white-space:nowrap}
-.materialImage{position:relative;min-height:700px;background:linear-gradient(135deg,rgba(14,17,12,.05),rgba(14,17,12,.48)),url("/products/color-range.jpg") center/cover}
+.materialImage{position:relative;min-height:700px;background-position:center;background-size:cover}
 .materialImage:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 35%,transparent,rgba(0,0,0,.58))}
 .materialOrb{position:absolute;z-index:2;border-radius:50%;mix-blend-mode:screen;filter:blur(1px)}
 .orbOne{width:180px;height:180px;right:-60px;top:18%;background:radial-gradient(circle at 30% 30%,#efffb4,#a9d900 45%,rgba(169,217,0,.05) 72%);box-shadow:0 0 90px rgba(215,255,63,.4);animation:orbFloat 6s ease-in-out infinite}
