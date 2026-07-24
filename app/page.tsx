@@ -4,6 +4,29 @@ import { useEffect, useState } from "react";
 
 type Lang = "en" | "ar" | "es" | "zh";
 
+const productContent = {
+  en: {
+    label: "02 — PRODUCT RANGE", title: "Formats made to fit your space.",
+    intro: "Square and rectangular mats, rubber tiles, interlocking puzzle mats and rolls. Thickness, density, dimensions and colors can be customized.",
+    items: [["Rubber rolls", "Continuous surfacing in multiple color-fleck options."], ["Square & rectangular mats", "Flexible dimensions and thicknesses for project requirements."], ["Interlocking puzzle mats", "Easy-to-place modular flooring with secure edges."], ["Custom colors", "Black, solid colors and mixed EPDM color-fleck finishes."]],
+  },
+  ar: {
+    label: "02 — مجموعة المنتجات", title: "أشكال تناسب مساحتك.",
+    intro: "حصائر مربعة ومستطيلة، بلاط مطاطي، قطع متشابكة ولفائف. يمكن تخصيص السماكة والكثافة والأبعاد والألوان.",
+    items: [["لفائف مطاطية", "أسطح متصلة بخيارات ألوان متعددة."], ["حصائر مربعة ومستطيلة", "أبعاد وسماكات مرنة حسب المشروع."], ["قطع متشابكة", "أرضيات وحدات سهلة التركيب بحواف ثابتة."], ["ألوان مخصصة", "أسود وألوان كاملة وتشطيبات بحبيبات EPDM."]],
+  },
+  es: {
+    label: "02 — GAMA DE PRODUCTOS", title: "Formatos para cada espacio.",
+    intro: "Tapetes cuadrados y rectangulares, losetas, piezas tipo puzzle y rollos. Espesor, densidad, medidas y colores personalizables.",
+    items: [["Rollos de caucho", "Superficie continua con varias opciones de color."], ["Tapetes cuadrados y rectangulares", "Dimensiones y espesores flexibles."], ["Losetas tipo puzzle", "Pavimento modular fácil de instalar."], ["Colores personalizados", "Negro, colores sólidos y acabados EPDM."]],
+  },
+  zh: {
+    label: "02 — 产品系列", title: "多种形态，适配不同空间。",
+    intro: "提供正方形、长方形橡胶垫、地砖型、拼图型和卷材；厚度、密度、尺寸和颜色均可定制。",
+    items: [["橡胶卷材", "适合大面积连续铺设，多种彩点方案可选。"], ["方形与长方形垫", "尺寸与厚度灵活，按项目需求生产。"], ["拼图式橡胶垫", "模块化铺装，安装方便、连接稳固。"], ["多种颜色定制", "黑色、纯色及多种 EPDM 彩点表面。"]],
+  },
+};
+
 const content = {
   en: {
     nav: ["Applications", "Why our rubber", "About factory", "Contact"],
@@ -89,6 +112,7 @@ const content = {
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const t = content[lang];
+  const p = productContent[lang];
   const rtl = lang === "ar";
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -98,7 +122,7 @@ export default function Home() {
   return (
     <main>
       <header className="nav">
-        <a className="brand" href="#top" aria-label="Rubber Works home"><span>RW</span><strong>RUBBER<br />WORKS</strong></a>
+        <a className="brand" href="#top" aria-label="Pengjie Rubber home"><span>PJ</span><strong>PENGJIE<br />RUBBER</strong></a>
         <nav>{t.nav.map((item, i) => <a key={item} href={["#applications", "#advantages", "#factory", "#contact"][i]}>{item}</a>)}</nav>
         <label className="language"><span>◎</span><select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language">
           <option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="zh">中文</option>
@@ -113,9 +137,9 @@ export default function Home() {
           <div className="actions"><a className="button primary" href="#contact">{t.quote} <b>↗</b></a><a className="button text" href="#applications">{t.explore} <b>↓</b></a></div>
           <div className="trust"><span>● {t.factory}</span><span>◆ {t.custom}</span><span>✦ {t.export}</span></div>
         </div>
-        <div className="heroVisual" aria-label="Placeholder for rubber flooring product image">
-          <div className="gridFloor">{Array.from({length: 20}).map((_,i)=><i key={i}/>)}</div>
-          <div className="sampleCard"><span>01</span><strong>HEAVY-DUTY<br />RUBBER TILE</strong><small>PRODUCT IMAGE<br />COMING SOON</small></div>
+        <div className="heroVisual">
+          <img src="/products/rubber-rolls.jpg" alt="Pengjie Rubber color-fleck rubber flooring rolls" />
+          <div className="sampleCard"><span>01</span><strong>CUSTOM RUBBER<br />FLOORING</strong><small>ROLLS · TILES<br />MATS · PUZZLE</small></div>
         </div>
       </section>
 
@@ -124,26 +148,35 @@ export default function Home() {
         <div className="useGrid">{t.uses.map((use, i) => <article key={use[0]} className={`useCard use${i+1}`}><span>0{i+1}</span><div className="scene"><i/><i/><i/></div><div><h3>{use[0]}</h3><p>{use[1]}</p></div></article>)}</div>
       </section>
 
+      <section className="products" id="products">
+        <div className="sectionHead"><div><p className="eyebrow">{p.label}</p><h2>{p.title}</h2></div><p>{p.intro}</p></div>
+        <div className="productGrid">
+          {["/products/rubber-rolls.jpg", "/products/tile-underside.jpg", "/products/puzzle-mats.jpg", "/products/color-range.jpg"].map((src, i) =>
+            <article className="productCard" key={src}><img src={src} alt={p.items[i][0]} /><div><span>0{i+1}</span><h3>{p.items[i][0]}</h3><p>{p.items[i][1]}</p></div></article>
+          )}
+        </div>
+      </section>
+
       <section className="process" id="advantages">
-        <div><p className="eyebrow">02 — {t.proof}</p><h2>{t.proofTitle}</h2><p className="processIntro">{t.proofText}</p>
+        <div><p className="eyebrow">03 — {t.proof}</p><h2>{t.proofTitle}</h2><p className="processIntro">{t.proofText}</p>
           <div className="featureList">{t.features.map(x=><span key={x}>✓ {x}</span>)}</div>
         </div>
         <ol>{t.steps.map((step,i)=><li key={step}><span>0{i+1}</span><strong>{step}</strong><i>→</i></li>)}</ol>
       </section>
 
       <section className="factory" id="factory">
-        <div className="factoryVisual"><div className="roll roll1"/><div className="roll roll2"/><div className="factoryLabel">FACTORY<br/>PLACEHOLDER</div></div>
-        <div className="factoryCopy"><p className="eyebrow">03 — {t.aboutKicker}</p><h2>{t.aboutTitle}</h2><p>{t.aboutText}</p>
+        <div className="factoryVisual"><img src="/products/production-line.jpg" alt="Pengjie Rubber production line" /><div className="factoryInset"><img src="/products/export-packaging.jpg" alt="Rubber flooring prepared in export packaging" /></div><div className="factoryLabel">REAL FACTORY<br/>REAL PRODUCTION</div></div>
+        <div className="factoryCopy"><p className="eyebrow">04 — {t.aboutKicker}</p><h2>{t.aboutTitle}</h2><p><strong>Pengjie Rubber Co., Ltd.</strong><br />{t.aboutText}</p>
           <div className="stats"><div><strong>{t.stat1}</strong><span>{t.stat1b}</span></div><div><strong>{t.stat2}</strong><span>{t.stat2b}</span></div><div><strong>{t.stat3}</strong><span>{t.stat3b}</span></div></div>
         </div>
       </section>
 
       <section className="contact" id="contact">
-        <p className="eyebrow">04 — {t.contactKicker}</p><div className="contactGrid"><div><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div>
-          <div className="contactLinks"><a href="https://wa.me/" target="_blank" rel="noreferrer"><span>WA</span><strong>{t.whatsapp}</strong><b>↗</b></a><a href="mailto:hello@example.com"><span>@</span><strong>{t.email}</strong><b>↗</b></a><small>{t.note}</small></div>
+        <p className="eyebrow">05 — {t.contactKicker}</p><div className="contactGrid"><div><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div>
+          <div className="contactLinks"><a href="https://wa.me/16842546887" target="_blank" rel="noreferrer"><span>WA</span><strong>{t.whatsapp}<small>+1 684 254-6887</small></strong><b>↗</b></a><a href="mailto:wenhao.h@foxmail.com"><span>@</span><strong>{t.email}<small>wenhao.h@foxmail.com</small></strong><b>↗</b></a><small>Pengjie Rubber Co., Ltd. · Custom production · Global inquiries welcome</small></div>
         </div>
       </section>
-      <footer><div className="brand"><span>RW</span><strong>RUBBER<br />WORKS</strong></div><p>{t.footer}</p><a href="#top">↑ TOP</a></footer>
+      <footer><div className="brand"><span>PJ</span><strong>PENGJIE<br />RUBBER</strong></div><p>{t.footer}</p><a href="#top">↑ TOP</a></footer>
     </main>
   );
 }

@@ -12,3 +12,23 @@
 [dir="rtl"] .heroCopy,[dir="rtl"] .factoryCopy{text-align:right}
 @media(max-width:900px){.nav nav{display:none}.hero{grid-template-columns:1fr}.heroCopy{padding-top:70px}.heroVisual{min-height:420px}.useGrid{grid-template-columns:1fr 1fr}.process,.factory,.contactGrid{grid-template-columns:1fr}.factoryVisual{min-height:500px}.sectionHead{display:block}.sectionHead>p{margin-top:25px}.trust{flex-wrap:wrap}.process{gap:30px}.process ol{margin-top:20px}}
 @media(max-width:560px){.nav{height:72px}.hero h1{font-size:52px}.heroCopy{padding:60px 6vw 45px}.actions{align-items:flex-start;flex-direction:column}.trust{margin-top:45px}.section,.process,.contact{padding:75px 6vw}.useGrid{grid-template-columns:1fr}.useCard{min-height:390px}.featureList{grid-template-columns:1fr}.factory{display:flex;flex-direction:column}.factoryVisual{min-height:380px}.factoryCopy{padding:75px 6vw}.stats{grid-template-columns:1fr 1fr}.contactGrid{gap:30px}footer{align-items:flex-start;gap:30px;flex-wrap:wrap}}
+
+/* Product photography and range */
+.heroVisual>img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;filter:saturate(.85) contrast(1.05)}
+.heroVisual:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 35%,rgba(0,0,0,.32))}
+.sampleCard{z-index:2}
+.products{padding:105px 5vw;background:#dedcd3}
+.products h2{font-size:clamp(42px,5vw,74px);line-height:.94;letter-spacing:-.055em;margin:0}
+.productGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.productCard{background:var(--paper);min-width:0}
+.productCard>img{width:100%;height:310px;object-fit:cover;display:block}
+.productCard>div{padding:20px}
+.productCard span{font:700 10px monospace;color:#777}
+.productCard h3{font-size:16px;margin:28px 0 10px;text-transform:uppercase}
+.productCard p{font-size:12px;line-height:1.55;color:#6a6c64;margin:0}
+.factoryVisual>img{width:100%;height:100%;object-fit:cover;display:block}
+.factoryInset{position:absolute;left:22px;bottom:22px;width:36%;height:28%;border:5px solid var(--paper);box-shadow:0 15px 35px rgba(0,0,0,.3)}
+.factoryInset img{width:100%;height:100%;object-fit:cover}
+.contactLinks a strong small{display:block;font-size:11px;margin-top:5px;font-weight:500}
+@media(max-width:900px){.productGrid{grid-template-columns:1fr 1fr}.heroVisual{min-height:520px}.factoryVisual{min-height:620px}}
+@media(max-width:560px){.products{padding:75px 6vw}.productGrid{grid-template-columns:1fr}.productCard>img{height:360px}.factoryVisual{min-height:480px}}
