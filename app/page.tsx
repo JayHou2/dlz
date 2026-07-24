@@ -29,7 +29,7 @@ const productContent = {
 
 const content = {
   en: {
-    nav: ["Applications", "Why our rubber", "About factory", "Contact"],
+    nav: ["Applications", "Products", "Why our rubber", "Factory", "Contact"],
     tag: "RUBBER SURFACING · DIRECT FROM MANUFACTURER",
     title: "Rubber flooring built for demanding spaces.",
     intro: "Durable rubber mats and tiles for gyms, schools, studios, ranges and building projects — made to your specification and shipped worldwide.",
@@ -63,7 +63,7 @@ const content = {
     footer: "Rubber surfacing solutions · Made for projects worldwide",
   },
   ar: {
-    nav: ["الاستخدامات", "لماذا منتجاتنا", "عن المصنع", "تواصل معنا"],
+    nav: ["الاستخدامات", "المنتجات", "لماذا منتجاتنا", "المصنع", "تواصل معنا"],
     tag: "أسطح مطاطية · مباشرة من المصنع",
     title: "أرضيات مطاطية مصممة للأماكن الصعبة.",
     intro: "حصائر وبلاط مطاطي متين للصالات الرياضية والمدارس والاستوديوهات وميادين الرماية ومشاريع البناء — نصنعها حسب مواصفاتكم ونشحنها عالمياً.",
@@ -82,7 +82,7 @@ const content = {
     footer: "حلول الأسطح المطاطية · لمشاريع حول العالم",
   },
   es: {
-    nav: ["Aplicaciones", "Ventajas", "Fábrica", "Contacto"], tag: "SUPERFICIES DE CAUCHO · DIRECTO DE FÁBRICA",
+    nav: ["Aplicaciones", "Productos", "Ventajas", "Fábrica", "Contacto"], tag: "SUPERFICIES DE CAUCHO · DIRECTO DE FÁBRICA",
     title: "Pavimentos de caucho para espacios exigentes.", intro: "Losetas y tapetes duraderos para gimnasios, escuelas, estudios, campos de tiro y construcción, fabricados a medida y enviados a todo el mundo.",
     quote: "Solicitar cotización", explore: "Ver aplicaciones", factory: "Directo de fábrica", custom: "Medidas y densidad a medida", export: "Soporte de exportación",
     applications: "Un material. Muchos espacios.", applicationsSub: "Seguridad, confort, control acústico y larga vida útil para entornos comerciales.",
@@ -95,7 +95,7 @@ const content = {
     whatsapp: "Hablar por WhatsApp", email: "Enviar email", note: "Actualizaremos los datos cuando nos los proporcione.", footer: "Soluciones de caucho · Para proyectos globales",
   },
   zh: {
-    nav: ["应用场景", "产品优势", "工厂实力", "联系我们"], tag: "橡胶铺装材料 · 工厂直供",
+    nav: ["应用场景", "产品系列", "产品优势", "工厂实力", "联系我们"], tag: "橡胶铺装材料 · 工厂直供",
     title: "为高强度空间而生的橡胶地面。", intro: "耐用橡胶垫与橡胶地砖，适用于健身房、学校、瑜伽馆、跆拳道馆、靶场及建筑工程；支持按需定制和全球发货。",
     quote: "获取报价", explore: "查看应用", factory: "工厂直供", custom: "尺寸密度可定制", export: "全球出口支持",
     applications: "一种材料，多种空间。", applicationsSub: "兼顾安全、舒适、降噪与耐久，满足商业空间的长期使用要求。",
@@ -111,6 +111,7 @@ const content = {
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
+  const [menuOpen, setMenuOpen] = useState(false);
   const t = content[lang];
   const p = productContent[lang];
   const rtl = lang === "ar";
@@ -121,12 +122,16 @@ export default function Home() {
 
   return (
     <main>
-      <header className="nav">
+      <header className={`nav ${menuOpen ? "menuOpen" : ""}`}>
         <a className="brand" href="#top" aria-label="Pengjie Rubber home"><span>PJ</span><strong>PENGJIE<br />RUBBER</strong></a>
-        <nav>{t.nav.map((item, i) => <a key={item} href={["#applications", "#advantages", "#factory", "#contact"][i]}>{item}</a>)}</nav>
-        <label className="language"><span>◎</span><select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language">
-          <option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="zh">中文</option>
-        </select></label>
+        <nav aria-label="Primary navigation">{t.nav.map((item, i) => <a key={item} onClick={() => setMenuOpen(false)} href={["#applications", "#products", "#advantages", "#factory", "#contact"][i]}>{item}</a>)}</nav>
+        <div className="navActions">
+          <label className="language"><span>◎</span><select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language">
+            <option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="zh">中文</option>
+          </select></label>
+          <a className="navCta" href="#contact">{t.quote}<span>↗</span></a>
+          <button className="menuButton" type="button" aria-label="Toggle navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><i/><i/></button>
+        </div>
       </header>
 
       <section className="hero" id="top">
@@ -178,7 +183,7 @@ export default function Home() {
             <a href="mailto:wenhao.h@foxmail.com"><span>@</span><strong>{t.email}<small>wenhao.h@foxmail.com</small></strong><b>↗</b></a>
             <button className="contactItem" type="button" onClick={() => navigator.clipboard?.writeText("1299543733")} title="Copy WeChat ID"><span>WX</span><strong>WeChat<small>1299543733 · Click to copy</small></strong><b>＋</b></button>
             <a href="https://www.instagram.com/jayhou831143/" target="_blank" rel="noreferrer"><span>IG</span><strong>Instagram<small>@jayhou831143</small></strong><b>↗</b></a>
-            <a href="https://www.facebook.com/search/top?q=Jay%20Hou" target="_blank" rel="noreferrer"><span>FB</span><strong>Facebook<small>Jay Hou</small></strong><b>↗</b></a>
+            <a href="https://www.facebook.com/share/1BYuQu1oay/?mibextid=wwXIfr" target="_blank" rel="noreferrer"><span>FB</span><strong>Facebook<small>Jay Hou</small></strong><b>↗</b></a>
             <small>Pengjie Rubber Co., Ltd. · Custom production · Global inquiries welcome</small>
           </div>
         </div>

@@ -36,3 +36,26 @@
 .contactLinks .contactItem b{font-size:18px}
 @media(max-width:900px){.productGrid{grid-template-columns:1fr 1fr}.heroVisual{min-height:520px}.factoryVisual{min-height:620px}}
 @media(max-width:560px){.products{padding:75px 6vw}.productGrid{grid-template-columns:1fr}.productCard>img{height:360px}.factoryVisual{min-height:480px}}
+
+/* Global navigation */
+.nav{position:sticky;top:0;z-index:50;background:rgba(242,240,233,.94);backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.nav nav{position:absolute;left:50%;transform:translateX(-50%);gap:26px}
+.nav nav a{position:relative;white-space:nowrap}
+.nav nav a:after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .2s ease}
+.nav nav a:hover{opacity:1}.nav nav a:hover:after{transform:scaleX(1)}
+.navActions{display:flex;align-items:center;gap:10px}
+.navCta{height:38px;padding:0 15px;display:flex;align-items:center;gap:16px;background:var(--ink);color:white;font-size:11px;font-weight:800;text-transform:uppercase}
+.navCta span{color:var(--lime)}
+.menuButton{display:none;width:40px;height:38px;border:1px solid var(--ink);background:transparent;padding:11px 9px}
+.menuButton i{display:block;height:2px;background:var(--ink);margin:4px 0;transition:.2s}
+@media(max-width:1100px){.nav nav{gap:15px}.nav nav a{font-size:10px}.navCta{display:none}}
+@media(max-width:900px){
+  .nav{padding-inline:4vw}.nav nav{display:none;position:absolute;left:0;right:0;top:100%;transform:none;background:var(--paper);border-bottom:1px solid var(--line);padding:14px 4vw 28px}
+  .nav.menuOpen nav{display:grid;grid-template-columns:1fr}
+  .nav nav a{font-size:17px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .nav nav a:after{display:none}
+  .menuButton{display:block}
+  .nav.menuOpen .menuButton i:first-child{transform:translateY(3px) rotate(45deg)}
+  .nav.menuOpen .menuButton i:last-child{transform:translateY(-3px) rotate(-45deg)}
+}
+@media(max-width:560px){.language{padding:0 8px}.language span{display:none}.language select{max-width:84px}.brand strong{display:none}}
