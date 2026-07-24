@@ -1,0 +1,149 @@
+"use client";
+
+import { useEffect, useState } from "react";
+
+type Lang = "en" | "ar" | "es" | "zh";
+
+const content = {
+  en: {
+    nav: ["Applications", "Why our rubber", "About factory", "Contact"],
+    tag: "RUBBER SURFACING · DIRECT FROM MANUFACTURER",
+    title: "Rubber flooring built for demanding spaces.",
+    intro: "Durable rubber mats and tiles for gyms, schools, studios, ranges and building projects — made to your specification and shipped worldwide.",
+    quote: "Request a quote",
+    explore: "Explore applications",
+    factory: "Factory direct",
+    custom: "Custom sizes & density",
+    export: "Global export support",
+    applications: "One material. Many spaces.",
+    applicationsSub: "Engineered for safety, comfort, noise control and long service life across commercial environments.",
+    uses: [
+      ["GYM & FITNESS", "Impact absorption for free-weight zones, cardio rooms and functional training."],
+      ["SCHOOLS & STUDIOS", "Comfortable, resilient flooring for schools, yoga rooms and martial arts studios."],
+      ["SHOOTING RANGES", "High-density rubber solutions designed to support acoustic and impact-control systems."],
+      ["BUILDING ENVELOPES", "Rubber-based layers for exterior-wall acoustic insulation and thermal systems."],
+    ],
+    proof: "Built around your project",
+    proofTitle: "From compound to finished surface.",
+    proofText: "Tell us your area, application and performance target. Our team helps match thickness, density, color and format to your installation.",
+    steps: ["Share project details", "Confirm specification", "Sample & quotation", "Production & export"],
+    features: ["Wear resistant", "Shock absorbing", "Noise reducing", "Easy to maintain", "Custom colors", "Indoor & outdoor options"],
+    aboutKicker: "MANUFACTURING PARTNER",
+    aboutTitle: "A practical factory team, ready for global projects.",
+    aboutText: "We manufacture rubber mats and surfacing products for commercial and institutional spaces. OEM, project-based specifications and export packaging are available.",
+    stat1: "Flexible", stat1b: "MOQ options", stat2: "OEM", stat2b: "custom production", stat3: "Global", stat3b: "shipping support",
+    contactKicker: "START A CONVERSATION",
+    contactTitle: "Tell us what you are building.",
+    contactText: "Send your application, required area, size or thickness, target country and any reference photos. We will help define the right product.",
+    whatsapp: "Chat on WhatsApp", email: "Email our team",
+    note: "Contact details will be updated when you provide them.",
+    footer: "Rubber surfacing solutions · Made for projects worldwide",
+  },
+  ar: {
+    nav: ["الاستخدامات", "لماذا منتجاتنا", "عن المصنع", "تواصل معنا"],
+    tag: "أسطح مطاطية · مباشرة من المصنع",
+    title: "أرضيات مطاطية مصممة للأماكن الصعبة.",
+    intro: "حصائر وبلاط مطاطي متين للصالات الرياضية والمدارس والاستوديوهات وميادين الرماية ومشاريع البناء — نصنعها حسب مواصفاتكم ونشحنها عالمياً.",
+    quote: "اطلب عرض سعر", explore: "استكشف الاستخدامات",
+    factory: "مباشرة من المصنع", custom: "مقاسات وكثافات مخصصة", export: "دعم التصدير العالمي",
+    applications: "مادة واحدة. استخدامات كثيرة.",
+    applicationsSub: "مصممة للسلامة والراحة والتحكم في الضوضاء وعمر خدمة طويل.",
+    uses: [["اللياقة والصالات", "امتصاص الصدمات لمناطق الأوزان والتدريب."], ["المدارس والاستوديوهات", "أرضيات مريحة ومرنة لليوغا والفنون القتالية."], ["ميادين الرماية", "حلول مطاطية عالية الكثافة لأنظمة الصوت والتحكم بالصدمات."], ["واجهات المباني", "طبقات مطاطية للعزل الصوتي والحراري للجدران الخارجية."]],
+    proof: "مصمم لمشروعك", proofTitle: "من الخلطة إلى السطح النهائي.", proofText: "أخبرنا بالمساحة والاستخدام والأداء المطلوب، وسنحدد السماكة والكثافة واللون والشكل المناسب.",
+    steps: ["تفاصيل المشروع", "تأكيد المواصفات", "عينة وعرض سعر", "الإنتاج والتصدير"],
+    features: ["مقاوم للاهتراء", "ماص للصدمات", "يقلل الضوضاء", "سهل الصيانة", "ألوان مخصصة", "خيارات داخلية وخارجية"],
+    aboutKicker: "شريك التصنيع", aboutTitle: "فريق مصنع عملي جاهز للمشاريع العالمية.", aboutText: "نصنع الحصائر والأسطح المطاطية للمساحات التجارية والمؤسسية، مع خدمات OEM والتعبئة للتصدير.",
+    stat1: "مرن", stat1b: "خيارات الحد الأدنى", stat2: "OEM", stat2b: "إنتاج مخصص", stat3: "عالمي", stat3b: "دعم الشحن",
+    contactKicker: "ابدأ المحادثة", contactTitle: "أخبرنا ماذا تبني.", contactText: "أرسل الاستخدام والمساحة والمقاس أو السماكة والدولة المستهدفة وأي صور مرجعية.",
+    whatsapp: "تواصل عبر واتساب", email: "راسلنا بالبريد", note: "سيتم تحديث بيانات التواصل بعد تزويدنا بها.",
+    footer: "حلول الأسطح المطاطية · لمشاريع حول العالم",
+  },
+  es: {
+    nav: ["Aplicaciones", "Ventajas", "Fábrica", "Contacto"], tag: "SUPERFICIES DE CAUCHO · DIRECTO DE FÁBRICA",
+    title: "Pavimentos de caucho para espacios exigentes.", intro: "Losetas y tapetes duraderos para gimnasios, escuelas, estudios, campos de tiro y construcción, fabricados a medida y enviados a todo el mundo.",
+    quote: "Solicitar cotización", explore: "Ver aplicaciones", factory: "Directo de fábrica", custom: "Medidas y densidad a medida", export: "Soporte de exportación",
+    applications: "Un material. Muchos espacios.", applicationsSub: "Seguridad, confort, control acústico y larga vida útil para entornos comerciales.",
+    uses: [["GIMNASIOS", "Absorción de impactos para pesas y entrenamiento funcional."], ["ESCUELAS Y ESTUDIOS", "Suelo cómodo para yoga, escuelas y artes marciales."], ["CAMPOS DE TIRO", "Soluciones de alta densidad para control acústico y de impactos."], ["FACHADAS", "Capas de caucho para aislamiento acústico y térmico exterior."]],
+    proof: "Hecho para su proyecto", proofTitle: "Del compuesto a la superficie final.", proofText: "Indíquenos área, uso y rendimiento. Le ayudamos a definir espesor, densidad, color y formato.",
+    steps: ["Datos del proyecto", "Confirmar especificación", "Muestra y precio", "Producción y envío"], features: ["Resistente", "Absorbe impactos", "Reduce ruido", "Fácil limpieza", "Colores personalizados", "Interior y exterior"],
+    aboutKicker: "SOCIO DE FABRICACIÓN", aboutTitle: "Un equipo de fábrica listo para proyectos globales.", aboutText: "Fabricamos productos de caucho para espacios comerciales e institucionales. Disponibles OEM y embalaje de exportación.",
+    stat1: "Flexible", stat1b: "opciones MOQ", stat2: "OEM", stat2b: "producción a medida", stat3: "Global", stat3b: "soporte logístico",
+    contactKicker: "HABLEMOS", contactTitle: "Cuéntenos qué está construyendo.", contactText: "Envíe uso, área, medida o espesor, país de destino y fotos de referencia.",
+    whatsapp: "Hablar por WhatsApp", email: "Enviar email", note: "Actualizaremos los datos cuando nos los proporcione.", footer: "Soluciones de caucho · Para proyectos globales",
+  },
+  zh: {
+    nav: ["应用场景", "产品优势", "工厂实力", "联系我们"], tag: "橡胶铺装材料 · 工厂直供",
+    title: "为高强度空间而生的橡胶地面。", intro: "耐用橡胶垫与橡胶地砖，适用于健身房、学校、瑜伽馆、跆拳道馆、靶场及建筑工程；支持按需定制和全球发货。",
+    quote: "获取报价", explore: "查看应用", factory: "工厂直供", custom: "尺寸密度可定制", export: "全球出口支持",
+    applications: "一种材料，多种空间。", applicationsSub: "兼顾安全、舒适、降噪与耐久，满足商业空间的长期使用要求。",
+    uses: [["健身房", "适合力量区、有氧区与功能训练区，缓冲冲击。"], ["学校与运动场馆", "适合学校、瑜伽馆与跆拳道馆，舒适耐用。"], ["靶场", "高密度橡胶方案，辅助吸音和冲击控制系统。"], ["建筑外墙", "可用于外墙隔音、保温系统的橡胶功能层。"]],
+    proof: "围绕项目定制", proofTitle: "从配方到成品铺装。", proofText: "告诉我们面积、用途和性能要求，我们协助匹配厚度、密度、颜色与规格。",
+    steps: ["提交项目需求", "确认产品规格", "寄样与报价", "生产与出口"], features: ["耐磨", "缓冲冲击", "降低噪音", "易于维护", "颜色定制", "室内外可选"],
+    aboutKicker: "生产合作伙伴", aboutTitle: "务实的工厂团队，服务全球项目。", aboutText: "我们生产商用及公共空间橡胶垫和铺装产品，支持 OEM、项目定制与出口包装。",
+    stat1: "灵活", stat1b: "起订量方案", stat2: "OEM", stat2b: "定制生产", stat3: "全球", stat3b: "物流支持",
+    contactKicker: "开始沟通", contactTitle: "告诉我们您在建什么项目。", contactText: "请发送应用场景、铺设面积、尺寸或厚度、目标国家及参考图片，我们将协助确定合适产品。",
+    whatsapp: "WhatsApp 沟通", email: "发送邮件", note: "您提供联系方式后，此处将更新为真实信息。", footer: "橡胶铺装解决方案 · 服务全球项目",
+  },
+};
+
+export default function Home() {
+  const [lang, setLang] = useState<Lang>("en");
+  const t = content[lang];
+  const rtl = lang === "ar";
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = rtl ? "rtl" : "ltr";
+  }, [lang, rtl]);
+
+  return (
+    <main>
+      <header className="nav">
+        <a className="brand" href="#top" aria-label="Rubber Works home"><span>RW</span><strong>RUBBER<br />WORKS</strong></a>
+        <nav>{t.nav.map((item, i) => <a key={item} href={["#applications", "#advantages", "#factory", "#contact"][i]}>{item}</a>)}</nav>
+        <label className="language"><span>◎</span><select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label="Language">
+          <option value="en">English</option><option value="ar">العربية</option><option value="es">Español</option><option value="zh">中文</option>
+        </select></label>
+      </header>
+
+      <section className="hero" id="top">
+        <div className="heroCopy">
+          <p className="eyebrow">{t.tag}</p>
+          <h1>{t.title}</h1>
+          <p className="lead">{t.intro}</p>
+          <div className="actions"><a className="button primary" href="#contact">{t.quote} <b>↗</b></a><a className="button text" href="#applications">{t.explore} <b>↓</b></a></div>
+          <div className="trust"><span>● {t.factory}</span><span>◆ {t.custom}</span><span>✦ {t.export}</span></div>
+        </div>
+        <div className="heroVisual" aria-label="Placeholder for rubber flooring product image">
+          <div className="gridFloor">{Array.from({length: 20}).map((_,i)=><i key={i}/>)}</div>
+          <div className="sampleCard"><span>01</span><strong>HEAVY-DUTY<br />RUBBER TILE</strong><small>PRODUCT IMAGE<br />COMING SOON</small></div>
+        </div>
+      </section>
+
+      <section className="section applications" id="applications">
+        <div className="sectionHead"><div><p className="eyebrow">01 — APPLICATIONS</p><h2>{t.applications}</h2></div><p>{t.applicationsSub}</p></div>
+        <div className="useGrid">{t.uses.map((use, i) => <article key={use[0]} className={`useCard use${i+1}`}><span>0{i+1}</span><div className="scene"><i/><i/><i/></div><div><h3>{use[0]}</h3><p>{use[1]}</p></div></article>)}</div>
+      </section>
+
+      <section className="process" id="advantages">
+        <div><p className="eyebrow">02 — {t.proof}</p><h2>{t.proofTitle}</h2><p className="processIntro">{t.proofText}</p>
+          <div className="featureList">{t.features.map(x=><span key={x}>✓ {x}</span>)}</div>
+        </div>
+        <ol>{t.steps.map((step,i)=><li key={step}><span>0{i+1}</span><strong>{step}</strong><i>→</i></li>)}</ol>
+      </section>
+
+      <section className="factory" id="factory">
+        <div className="factoryVisual"><div className="roll roll1"/><div className="roll roll2"/><div className="factoryLabel">FACTORY<br/>PLACEHOLDER</div></div>
+        <div className="factoryCopy"><p className="eyebrow">03 — {t.aboutKicker}</p><h2>{t.aboutTitle}</h2><p>{t.aboutText}</p>
+          <div className="stats"><div><strong>{t.stat1}</strong><span>{t.stat1b}</span></div><div><strong>{t.stat2}</strong><span>{t.stat2b}</span></div><div><strong>{t.stat3}</strong><span>{t.stat3b}</span></div></div>
+        </div>
+      </section>
+
+      <section className="contact" id="contact">
+        <p className="eyebrow">04 — {t.contactKicker}</p><div className="contactGrid"><div><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div>
+          <div className="contactLinks"><a href="https://wa.me/" target="_blank" rel="noreferrer"><span>WA</span><strong>{t.whatsapp}</strong><b>↗</b></a><a href="mailto:hello@example.com"><span>@</span><strong>{t.email}</strong><b>↗</b></a><small>{t.note}</small></div>
+        </div>
+      </section>
+      <footer><div className="brand"><span>RW</span><strong>RUBBER<br />WORKS</strong></div><p>{t.footer}</p><a href="#top">↑ TOP</a></footer>
+    </main>
+  );
+}
