@@ -173,7 +173,14 @@ export default function Home() {
 
       <section className="contact" id="contact">
         <p className="eyebrow">05 — {t.contactKicker}</p><div className="contactGrid"><div><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div>
-          <div className="contactLinks"><a href="https://wa.me/16842546887" target="_blank" rel="noreferrer"><span>WA</span><strong>{t.whatsapp}<small>+1 684 254-6887</small></strong><b>↗</b></a><a href="mailto:wenhao.h@foxmail.com"><span>@</span><strong>{t.email}<small>wenhao.h@foxmail.com</small></strong><b>↗</b></a><small>Pengjie Rubber Co., Ltd. · Custom production · Global inquiries welcome</small></div>
+          <div className="contactLinks">
+            <a href="https://wa.me/16842540008" target="_blank" rel="noreferrer"><span>WA</span><strong>{t.whatsapp}<small>+1 (684) 254-0008</small></strong><b>↗</b></a>
+            <a href="mailto:wenhao.h@foxmail.com"><span>@</span><strong>{t.email}<small>wenhao.h@foxmail.com</small></strong><b>↗</b></a>
+            <button className="contactItem" type="button" onClick={() => navigator.clipboard?.writeText("1299543733")} title="Copy WeChat ID"><span>WX</span><strong>WeChat<small>1299543733 · Click to copy</small></strong><b>＋</b></button>
+            <a href="https://www.instagram.com/jayhou831143/" target="_blank" rel="noreferrer"><span>IG</span><strong>Instagram<small>@jayhou831143</small></strong><b>↗</b></a>
+            <a href="https://www.facebook.com/search/top?q=Jay%20Hou" target="_blank" rel="noreferrer"><span>FB</span><strong>Facebook<small>Jay Hou</small></strong><b>↗</b></a>
+            <small>Pengjie Rubber Co., Ltd. · Custom production · Global inquiries welcome</small>
+          </div>
         </div>
       </section>
       <footer><div className="brand"><span>PJ</span><strong>PENGJIE<br />RUBBER</strong></div><p>{t.footer}</p><a href="#top">↑ TOP</a></footer>
