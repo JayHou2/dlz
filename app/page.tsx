@@ -27,6 +27,30 @@ const productContent = {
   },
 };
 
+const materialContent = {
+  en: {
+    label: "MATERIAL QUALITY",
+    title: "Better materials. Better performance.",
+    text: "Every durable surface begins with the compound. We select clean, consistently graded recycled rubber granules and quality EPDM color particles, then control particle distribution, binder ratio and pressing conditions. The result is stable density, reliable resilience, strong wear resistance and a finish that stays consistent from sample to production.",
+    points: [["SELECTED GRANULES", "Clean, controlled particle sizes"], ["STABLE COMPOUND", "Consistent density and resilience"], ["QUALITY EPDM", "Rich, durable color options"], ["BATCH CONTROL", "Repeatable project production"]],
+  },
+  ar: {
+    label: "جودة المواد", title: "مواد أفضل. أداء أفضل.",
+    text: "يبدأ كل سطح متين بتركيبة جيدة. نختار حبيبات مطاط معاد تدويرها نظيفة ومتدرجة بعناية وجزيئات EPDM ملونة عالية الجودة، مع التحكم في توزيع الحبيبات ونسبة المادة الرابطة وظروف الضغط. النتيجة كثافة مستقرة ومرونة موثوقة ومقاومة قوية للتآكل وتشطيب متناسق من العينة حتى الإنتاج.",
+    points: [["حبيبات مختارة", "أحجام نظيفة ومضبوطة"], ["تركيبة مستقرة", "كثافة ومرونة متناسقة"], ["EPDM عالي الجودة", "خيارات ألوان غنية ومتينة"], ["ضبط الدفعات", "إنتاج متكرر للمشاريع"]],
+  },
+  es: {
+    label: "CALIDAD DE MATERIALES", title: "Mejores materiales. Mejor rendimiento.",
+    text: "Toda superficie duradera comienza con la mezcla. Seleccionamos gránulos de caucho reciclado limpios y uniformes y partículas EPDM de calidad, controlando la distribución, la proporción de aglutinante y el prensado. Así logramos densidad estable, elasticidad fiable, resistencia al desgaste y acabados consistentes.",
+    points: [["GRÁNULOS SELECCIONADOS", "Tamaños limpios y controlados"], ["MEZCLA ESTABLE", "Densidad y elasticidad constantes"], ["EPDM DE CALIDAD", "Colores ricos y duraderos"], ["CONTROL DE LOTES", "Producción uniforme por proyecto"]],
+  },
+  zh: {
+    label: "原材料品质", title: "好材料，决定好性能。",
+    text: "耐用的橡胶铺装，首先取决于稳定的原料与配方。我们精选洁净、粒径均匀的再生橡胶颗粒和优质 EPDM 彩色颗粒，并严格控制颗粒分布、胶黏剂比例与压制条件。由此获得稳定密度、可靠回弹、出色耐磨性，以及从样品到批量生产都保持一致的表面效果。",
+    points: [["精选橡胶颗粒", "洁净、粒径均匀"], ["稳定配方", "密度和回弹表现一致"], ["优质 EPDM", "色彩丰富且持久"], ["批次控制", "项目生产稳定可复现"]],
+  },
+};
+
 const content = {
   en: {
     nav: ["Applications", "Products", "Why our rubber", "Factory", "Contact"],
@@ -114,11 +138,22 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const t = content[lang];
   const p = productContent[lang];
+  const m = materialContent[lang];
   const rtl = lang === "ar";
   useEffect(() => {
     document.documentElement.lang = lang;
     document.documentElement.dir = rtl ? "rtl" : "ltr";
   }, [lang, rtl]);
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("isVisible");
+        observer.unobserve(entry.target);
+      }
+    }), { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <main>
@@ -136,6 +171,7 @@ export default function Home() {
 
       <section className="hero" id="top">
         <div className="heroCopy">
+          <div className="heroGlow"/>
           <p className="eyebrow">{t.tag}</p>
           <h1>{t.title}</h1>
           <p className="lead">{t.intro}</p>
@@ -148,12 +184,12 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section applications" id="applications">
+      <section className="section applications reveal" id="applications">
         <div className="sectionHead"><div><p className="eyebrow">01 — APPLICATIONS</p><h2>{t.applications}</h2></div><p>{t.applicationsSub}</p></div>
         <div className="useGrid">{t.uses.map((use, i) => <article key={use[0]} className={`useCard use${i+1}`}><span>0{i+1}</span><div className="scene"><i/><i/><i/></div><div><h3>{use[0]}</h3><p>{use[1]}</p></div></article>)}</div>
       </section>
 
-      <section className="products" id="products">
+      <section className="products reveal" id="products">
         <div className="sectionHead"><div><p className="eyebrow">{p.label}</p><h2>{p.title}</h2></div><p>{p.intro}</p></div>
         <div className="productGrid">
           {["/products/rubber-rolls.jpg", "/products/tile-underside.jpg", "/products/puzzle-mats.jpg", "/products/color-range.jpg"].map((src, i) =>
@@ -162,22 +198,32 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="process" id="advantages">
-        <div><p className="eyebrow">03 — {t.proof}</p><h2>{t.proofTitle}</h2><p className="processIntro">{t.proofText}</p>
+      <section className="materials reveal">
+        <div className="materialImage" aria-hidden="true"><div className="materialOrb orbOne"/><div className="materialOrb orbTwo"/></div>
+        <div className="materialCopy">
+          <p className="eyebrow">03 — {m.label}</p>
+          <h2>{m.title}</h2>
+          <p>{m.text}</p>
+          <div className="materialPoints">{m.points.map((point, i) => <div key={point[0]}><span>0{i+1}</span><strong>{point[0]}</strong><small>{point[1]}</small></div>)}</div>
+        </div>
+      </section>
+
+      <section className="process reveal" id="advantages">
+        <div><p className="eyebrow">04 — {t.proof}</p><h2>{t.proofTitle}</h2><p className="processIntro">{t.proofText}</p>
           <div className="featureList">{t.features.map(x=><span key={x}>✓ {x}</span>)}</div>
         </div>
         <ol>{t.steps.map((step,i)=><li key={step}><span>0{i+1}</span><strong>{step}</strong><i>→</i></li>)}</ol>
       </section>
 
-      <section className="factory" id="factory">
+      <section className="factory reveal" id="factory">
         <div className="factoryVisual"><img src="/products/production-line.jpg" alt="Pengjie Rubber production line" /><div className="factoryInset"><img src="/products/export-packaging.jpg" alt="Rubber flooring prepared in export packaging" /></div><div className="factoryLabel">REAL FACTORY<br/>REAL PRODUCTION</div></div>
-        <div className="factoryCopy"><p className="eyebrow">04 — {t.aboutKicker}</p><h2>{t.aboutTitle}</h2><p><strong>Pengjie Rubber Co., Ltd.</strong><br />{t.aboutText}</p>
+        <div className="factoryCopy"><p className="eyebrow">05 — {t.aboutKicker}</p><h2>{t.aboutTitle}</h2><p><strong>Pengjie Rubber Co., Ltd.</strong><br />{t.aboutText}</p>
           <div className="stats"><div><strong>{t.stat1}</strong><span>{t.stat1b}</span></div><div><strong>{t.stat2}</strong><span>{t.stat2b}</span></div><div><strong>{t.stat3}</strong><span>{t.stat3b}</span></div></div>
         </div>
       </section>
 
-      <section className="contact" id="contact">
-        <p className="eyebrow">05 — {t.contactKicker}</p><div className="contactGrid"><div><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div>
+      <section className="contact reveal" id="contact">
+        <p className="eyebrow">06 — {t.contactKicker}</p><div className="contactGrid"><div><h2>{t.contactTitle}</h2><p>{t.contactText}</p></div>
           <div className="contactLinks">
             <a href="https://wa.me/16842540008" target="_blank" rel="noreferrer"><span>WA</span><strong>{t.whatsapp}<small>+1 (684) 254-0008</small></strong><b>↗</b></a>
             <a href="mailto:wenhao.h@foxmail.com"><span>@</span><strong>{t.email}<small>wenhao.h@foxmail.com</small></strong><b>↗</b></a>
